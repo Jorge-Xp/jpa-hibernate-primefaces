@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition
+    template="/WEB-INF/template2.xhtml" 
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:h="jakarta.faces.html"
+    xmlns:p="http://primefaces.org/ui">
+
+    <ui:define name="title">
+        Inicio
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="card">
+    <h:form>
+        <p:growl id="growl" sticky="true" showDetail="true"/>
+        
+        <!-- Envoltura necesaria para que p:tab funcione correctamente -->
+        <p:tabView> 
+            <p:tab id="personal" title="Personal">
+                <p:focus context="@next"/>
+                <p:panel header="Personal Details">
+                    <p:messages/>
+                    <h:panelGrid columns="2" columnClasses="label, value">
+                        <h:outputText value="Nombre: *"/>
+                        <p:inputText value="#{inicioController.usuarioSession.username}" required="true" label="Firstname"/>
+                        <h:outputText value="email *"/>
+                        <p:inputText value="#{inicioController.usuarioSession.email}" required="true" label="Lastname"/>
+                    </h:panelGrid>
+                </p:panel>
+            </p:tab>
+        </p:tabView>
+        
+    </h:form>
+</div>
+    </ui:define>
+
+</ui:composition>

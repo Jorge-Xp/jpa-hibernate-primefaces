@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition
+    template="/WEB-INF/template2.xhtml" 
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:h="jakarta.faces.html"
+    xmlns:p="http://primefaces.org/ui">
+
+    <ui:define name="title">
+        Lista empleados
+    </ui:define>
+
+    <ui:define name="content">
+        <h:head>
+            <title>Manejo de Empleados</title>
+            <h:outputStylesheet library="css" name="gestion.css" />
+        </h:head>
+        <h:body style="padding: 20px;">
+
+            <h:form id="formEmpleados">
+                <p:growl id="msgs" showDetail="true"/>
+
+                <!-- Barra de Herramientas Superior -->
+                <p:toolbar style="margin-bottom: 20px;">
+                    <p:toolbarGroup>
+                        <!-- Botón 1: Crear Empleado (Abre el diálogo modal) -->
+                        <p:commandButton value="Nuevo Empleado" 
+                                         icon="pi pi-user-plus" 
+                                         actionListener="#{empleadosController.prepararNuevo()}"
+                                         update=":dialogNuevoForm"
+                                         oncomplete="PF('wvDialogNuevo').show()"
+                                         styleClass="ui-button-success" 
+                                         style="margin-right: .5rem"/>
+
+                        <!-- Botón 2: Gestionar (Se activa solo si seleccionas una fila) -->
+                        <p:commandButton id="btnGestionar"
+                                         value="Ver / Gestionar Permisos" 
+                                         icon="pi pi-sliders-h" 
+                                         action="#{empleadosController.gestionarSeleccionado()}" 
+                                         styleClass="ui-button-help" 
+                                         />
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <!-- Tabla de Datos Principal -->
+                <p:dataTable id="dtEmpleados" 
+                             value="#{empleadosController.listaEmpleados}" 
+                             var="emp" 
+                             selectionMode="single" 
+                             selection="#{empleadosController.empleadoSeleccionado}" 
+                             rowKey="#{emp.id}"
+                             paginator="true" 
+                             rows="10"
+                             paginatorPosition="bottom"
+                             emptyMessage="No se encontraron empleados registrados.">
+
+                    <!-- Eventos AJAX para habilitar/deshabilitar el botón de gestionar al hacer clic -->
+                    <p:ajax event="rowSelect" update=":formEmpleados:btnGestionar" />
+                    <p:ajax event="rowUnselect" update=":formEmpleados:btnGestionar" />
+
+                    <p:column headerText="ID" style="width: 80px; text-align: center;">
+                        <h:outputText value="#{emp.id}" />
+                    </p:column>
+
+                    <p:column headerText="Nombre">
+                        <h:outputText value="#{emp.nombre}" />
+                    </p:column>
+                    
+                    <p:column headerText="Apellido">
+                        <h:outputText value="#{emp.apellido}" />
+                    </p:column>
+
+                    <p:column headerText="Cargo">
+                        <h:outputText value="#{emp.cargo}" />
+                    </p:column>
+
+                    <p:column headerText="Salario">
+                        <h:outputText value="#{emp.salario}" />
+                    </p:column>
+                    
+                    <p:column headerText="Telefono">
+                        <h:outputText value="#{emp.telefono}" />
+                    </p:column>
+                    
+                    <p:column headerText="Direccion">
+                        <h:outputText value="#{emp.direccion}" />
+                    </p:column>
+                </p:dataTable>
+            </h:form>
+
+            <!-- Diálogo Emergente para Crear Empleado -->
+            <p:dialog header="Registrar Nuevo Empleado" 
+                      widgetVar="wvDialogNuevo" 
+                      modal="true" 
+                      resizable="false"
+                      showEffect="fade" 
+                      hideEffect="fade">
+                <h:form id="dialogNuevoForm">
+                    <h:panelGrid columns="2" cellpadding="7" style="margin-bottom: 10px;">
+                        <p:outputLabel for="nombreEmpleadoNuevo" value="Nombre:" />
+                        <p:inputText id="nombreEmpleadoNuevo" value="#{empleadosController.empleadoNuevo.nombre}" required="true" />
+
+                        <p:outputLabel for="apellidoEmpleadoNuevo" value="Apellido" />
+                        <p:inputText id="apellidoEmpleadoNuevo" value="#{empleadosController.empleadoNuevo.apellido}" required="true" />
+
+                        <p:outputLabel for="cargoEmpleadoNuevo" value="Cargo" />
+                        <p:inputText id="cargoEmpleadoNuevo" value="#{empleadosController.empleadoNuevo.cargo}" required="true" />
+
+                        <p:outputLabel for="telefonoEmpleadoNuevo" value="Telefono" />
+                        <p:inputText id="telefonoEmpleadoNuevo" value="#{empleadosController.empleadoNuevo.telefono}" required="true" />
+
+                        <p:outputLabel for="direccionEmpleadoNuevo" value="Direccion" />
+                        <p:inputText id="direccionEmpleadoNuevo" value="#{empleadosController.empleadoNuevo.direccion}" required="true" />
+
+                    </h:panelGrid>
+
+                    <div style="text-align: right; margin-top: 15px;">
+                        <p:commandButton value="Guardar" 
+                                         icon="pi pi-check"
+                                         actionListener="#{empleadosController.guardarEmpleado}"
+                                         update=":formEmpleados:dtEmpleados :formEmpleados:msgs :dialogNuevoForm"
+                                         oncomplete="if (!args.validationFailed) PF('wvDialogNuevo').hide()"/>
+                        <p:commandButton value="Cancelar" 
+                                         icon="pi pi-times" 
+                                         onclick="PF('wvDialogNuevo').hide()" 
+                                         type="button" 
+                                         styleClass="ui-button-flat" style="margin-left: .5rem"/>
+                    </div>
+                </h:form>
+            </p:dialog>
+
+        </h:body>
+    </ui:define>
+
+</ui:composition>

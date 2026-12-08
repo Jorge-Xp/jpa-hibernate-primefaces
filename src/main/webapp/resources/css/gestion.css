@@ -1,0 +1,50 @@
+.dashboard-container {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 20px;
+    text-align: center;
+}
+.welcome-section h1 {
+    color: #333;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+.welcome-section p {
+    color: #666;
+    margin-bottom: 40px;
+}
+.cards-grid {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+.menu-card {
+    background: #ffffff;
+    border: 1px solid #e3e3e3;
+    border-radius: 12px;
+    padding: 40px 30px;
+    width: 320px;
+    text-decoration: none; /* Quita el subrayado de enlace */
+    color: #333;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+    border-color: #007bff;
+}
+.icon-big {
+    font-size: 3.5rem;
+    color: #007bff;
+    margin-bottom: 20px;
+}
+.menu-card h2 {
+    margin: 10px 0;
+    font-size: 1.4rem;
+}
+.menu-card p {
+    font-size: 0.9rem;
+    color: #777;
+    line-height: 1.4;
+}

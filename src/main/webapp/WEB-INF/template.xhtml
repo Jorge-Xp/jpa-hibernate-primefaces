@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html lang="es" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:pt="http://xmlns.jcp.org/jsf/passthrough">
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title><ui:insert name="title">Panel</ui:insert></title>
+    <h:outputStylesheet library="css" name="C:\Users\Jorge\Desktop\JEE Proyects\JEEPrimefaces\src\main\java\main\java\com\resourses\css\layout.css"/>
+    <h:outputScript library="js" name="layout.js"/>
+</h:head>
+
+<h:body>
+    <div class="app-shell">
+
+        <!-- ============ Left sidebar: brand + menu ============ -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-mark">A</span>
+                <span class="brand-name">Acme Panel</span>
+            </div>
+            <nav class="site-nav" aria-label="Navegación principal">
+                <div id="siteNav">
+                    <p:menu model="#{inicioController.model}"/>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- ============ Main column: topbar + content ============ -->
+        <div class="main">
+
+            <!-- Topbar: page title + person + LogOut -->
+            <header class="topbar">
+                <div class="topbar-heading">
+                    <span class="page-kicker"><ui:insert name="kicker">Sección</ui:insert></span>
+                    <h1 class="page-title"><ui:insert name="headline">Página</ui:insert></h1>
+                </div>
+
+                <h:form id="topbarForm" styleClass="topbar-tools">
+                    <div class="search-box">
+                        
+                        <div class="col-12 md:col-4">
+                            <div class="ui-inputgroup">
+                                <div class="ui-inputgroup-addon"><i class="pi pi-user"></i></div>
+                                <p:inputText id="menuFilter" placeholder="Buscar en el menú…"
+                                         pt:aria-label="Filtrar menú de navegación"
+                                         oninput="filterSidebarMenu(this.value)"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="user">
+                        <div class="user-meta">
+                            <span class="user-name">#{inicioController.nombreUsuario}</span>
+                            <span class="user-role">#{inicioController.nombreUsuario}</span>
+                        </div>
+                        <p:avatar label="JE" shape="circle"
+                                  styleClass="user-avatar" size="large"/>
+                        <p:commandButton value="LogOut" icon="pi pi-sign-out" iconPos="right"
+                                         styleClass="btn-logout"
+                                         action="#{loginController.cerrarsesion()}"
+                                         ajax="false"/>
+                    </div>
+                </h:form>
+            </header>
+
+            <main class="content">
+                <ui:insert name="content">
+                    <section class="card" style="padding:20px 24px">
+                        <h2 class="panel-head">Sin contenido</h2>
+                        <p class="panel-body">
+                            Defina <code>&lt;ui:define name="content"&gt;</code> en su página.
+                        </p>
+                    </section>
+                </ui:insert>
+            </main>
+        </div>
+    </div>
+</h:body>
+</html>
