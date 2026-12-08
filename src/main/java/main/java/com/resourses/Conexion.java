@@ -16,9 +16,9 @@ public class Conexion {
     
     public void conectar(){
         
-        String url = "jdbc:sqlserver://localhost:1434;databaseName=JPAPROYECT;encrypt=false";
-        String usuario = "sa";
-        String password = "SQLServer";
+        String url = Config.get("db.url");
+        String usuario = Config.get("db.user");
+        String password = Config.get("db.password");
 
         try {
 
